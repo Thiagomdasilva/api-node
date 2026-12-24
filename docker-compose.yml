@@ -18,8 +18,8 @@ services:
     container_name: mysql-api
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: api_node
+      MYSQL_ROOT_PASSWORD: "${MYSQL_PASSWORD:?Defina MYSQL_PASSWORD no .env}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:?Defina MYSQL_DATABASE no .env}"
     ports:
       - "3307:3306"
 
